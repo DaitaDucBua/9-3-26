@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{_layout}">
+<head>
+    <title>Danh sách sản phẩm</title>
+</head>
+<body>
+    <div layout:fragment="content" class="container mt-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body bg-light text-center">
+                <h2 class="mb-0 text-primary fw-bold text-uppercase">Hệ Thống Quản Lý Sản Phẩm</h2>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="text-secondary"><i class="bi bi-list-ul"></i> Danh sách hiện có</h4>
+            <a th:href="@{/products/add}" class="btn btn-success shadow-sm">
+                <i class="bi bi-plus-circle"></i> Thêm mới sản phẩm
+            </a>
+        </div>
+
+        <div class="table-responsive shadow rounded">
+            <table class="table table-bordered table-hover mb-0 bg-white">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th style="width: 5%">ID</th>
+                        <th style="width: 25%">Tên sản phẩm</th>
+                        <th style="width: 15%">Hình ảnh</th>
+                        <th style="width: 20%">Giá bán</th>
+                        <th style="width: 15%">Danh mục</th>
+                        <th style="width: 20%">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${products}" class="align-middle text-center">
+                        <td th:text="${p.id}" class="fw-bold text-muted"></td>
+                        <td th:text="${p.name}" class="text-start ps-3 fw-semibold"></td>
+                        <td>
+                            <img th:src="${p.image != null && p.image != '' ? p.image : 'https://via.placeholder.com/100'}" 
+                                 width="70" height="70" class="img-thumbnail shadow-sm border-2">
+                        </td>
+                        <td class="text-danger fw-bold">
+                            <span th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')}"></span> 
+                            <small>VNĐ</small>
+                        </td>
+                        <td>
+                            <span th:if="${p.category != null}" class="badge rounded-pill bg-info text-dark px-3" 
+                                  th:text="${p.category.name}"></span>
+                            <span th:if="${p.category == null}" class="badge rounded-pill bg-secondary px-3">Chưa có</span>
+                        </td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a th:href="@{/products/edit/{id}(id=${p.id})}" class="btn btn-outline-warning btn-sm mx-1">
+                                    <i class="bi bi-pencil-square"></i> Sửa
+                                </a>
+                                <a th:href="@{/products/delete/{id}(id=${p.id})}" 
+                                   class="btn btn-outline-danger btn-sm mx-1" 
+                                   onclick="return confirm('Bạn có thực sự muốn xóa sản phẩm này không?')">
+                                    <i class="bi bi-trash"></i> Xóa
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(products)}">
+                        <td colspan="6" class="text-center py-5 text-muted italic">
+                             <i class="bi bi-exbox-fill fs-1 d-block mb-2"></i>
+                             Hiện tại chưa có sản phẩm nào trong kho dữ liệu.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
